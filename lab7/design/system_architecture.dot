@@ -1,0 +1,32 @@
+digraph system {
+ graph [rankdir=TB, pad=0.25, nodesep=0.5, ranksep=0.7, bgcolor="white", fontname="Arial", label="CprE 4870 Lab 7 | INT8 DMA Accelerator", labelloc=t, fontsize=20];
+ node [fontname="Arial", shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#51718b", fontsize=11];
+ edge [color="#456b83", fontname="Arial", fontsize=10];
+ cpu [label="Zynq-7000 Cortex-A9
+Vitis inference + DMA driver"];
+ ddr [label="PS DDR3
+Input / weights / outputs", fillcolor="#e8f3e3"];
+ cross [label="AXI-Lite Crossbar
+2 targets"];
+ ctrl [label="INT8 Configuration / Status
+0x44A00000"];
+ dmactrl [label="AXI DMA Control
+0x44C00000"];
+ hp [label="HP0 AXI / SmartConnect
+DDR burst access"];
+ dma [label="AXI DMA
+MM2S + S2MM", fillcolor="#f9f2db"];
+ bridge [label="AXI-Stream / Local RAM Bridge", fillcolor="#f9f2db"];
+ core [label="Pipelined INT8 Convolution
+16 parallel output-channel lanes",fillcolor="#eaf3f9"];
+ cpu -> cross [label="AXI GP0"];
+ cross -> ctrl;
+ cross -> dmactrl;
+ cpu -> ddr [dir=both, label="PS memory controller"];
+ ddr -> hp [dir=both];
+ hp -> dma [dir=both, label="32-bit AXI4"];
+ dmactrl -> dma [label="run / length"];
+ dma -> bridge [dir=both,label="32-bit AXI-Stream"];
+ ctrl -> core [label="dimensions / start"];
+ bridge -> core [dir=both,label="tensor memories"];
+ }

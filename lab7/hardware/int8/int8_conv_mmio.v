@@ -15,16 +15,10 @@ module int8_conv_mmio #(
  output wire busy,
  output reg done, error
 );
- localparam IDLE=4'd0, PREP=4'd1, FETCH=4'd2, MAC=4'd3, STORE=4'd4,
-            ACC_READ=4'd5, POOL_READ=4'd6, POOL_CAPTURE=4'd7, POOL_WRITE=4'd8;
- reg [3:0] state;
+ localparam IDLE=3'd0, PREP=3'd1, FETCH=3'd2, MAC=3'd3, STORE=3'd4;
+ reg [2:0] state;
  reg [7:0] cfg_h,cfg_w,cfg_cin,cfg_cout,cfg_kh,cfg_kw;
- reg cfg_relu, cfg_accumulate;
- reg [15:0] pool_index, pool_x, pool_y, pool_row_base, pool_pixels;
- reg [1:0] pool_phase;
- reg signed [31:0] pool_max[0:15];
- wire [15:0] pool_source = pool_row_base + (pool_phase[1] ? out_w : 16'd0)
-                             + (pool_x << 1) + pool_phase[0];
+ reg cfg_relu;
  reg [15:0] pix,tap;
  reg [15:0] oy,ox,ky,kx,ic;
  reg [15:0] out_w,out_h,num_pixels,num_taps;
@@ -54,7 +48,7 @@ module int8_conv_mmio #(
  reg signed [31:0] biases[0:15];
  reg signed [7:0] in_data;
  reg signed [7:0] weight_data[0:15];
- reg signed [31:0] output_data[0:15];
+ reg [31:0] output_data[0:15];
   
  (* ram_style = "block" *) reg signed [7:0] input_mem[0:MAX_INPUT-1];
  genvar g;
@@ -63,18 +57,12 @@ module int8_conv_mmio #(
    (* ram_style = "block" *) reg [31:0] outputs[0:MAX_PIXELS-1];
    wire mem_wr=wr_req && state==IDLE && bank==g;
    wire [15:0] weight_addr=(state==FETCH) ? tap : (prefetch_next ? tap+16'd1 : bank_offset);
-   wire write_output=(state==STORE || state==POOL_WRITE) && (g<cfg_cout);
-   wire [15:0] out_write_addr=(state==POOL_WRITE)?pool_index:pix;
-   wire signed [31:0] accumulated=acc[g]+(cfg_accumulate ? output_data[g] : 32'sd0);
-   wire signed [31:0] raw_write=(state==POOL_WRITE)?pool_max[g]:accumulated;
-   wire [31:0] out_write_data=(cfg_relu && raw_write<0)?32'd0:raw_write;
    always @(posedge clk) begin
      if(mem_wr && region==3'd2 && bank_offset<MAX_TAPS) weights[bank_offset]<=bus_wdata[7:0];
+      
      if(state==FETCH || prefetch_next || wt_rd) weight_data[g]<=weights[weight_addr];
-     if(write_output) outputs[out_write_addr]<=out_write_data;
-     if(state==ACC_READ) output_data[g]<=outputs[pix];
-     else if(state==POOL_READ) output_data[g]<=outputs[pool_source];
-     else if(result_rd) output_data[g]<=outputs[bank_offset];
+     if(state==STORE && g<cfg_cout) outputs[pix] <= (cfg_relu && acc[g]<0) ? 32'd0 : acc[g];
+     if(result_rd) output_data[g]<=outputs[bank_offset];
    end
  end endgenerate
  wire [15:0] input_addr=(state==FETCH) ? in_addr : (prefetch_next ? next_in_addr : bank_idx);
@@ -96,12 +84,11 @@ module int8_conv_mmio #(
  always @(posedge clk) begin
   if(rst) begin
    state<=IDLE; done<=0;error<=0;
-   cfg_h<=0;cfg_w<=0;cfg_cin<=0;cfg_cout<=0;cfg_kh<=0;cfg_kw<=0;cfg_relu<=0;cfg_accumulate<=0;
-   pool_index<=0;pool_x<=0;pool_y<=0;pool_row_base<=0;pool_pixels<=0;pool_phase<=0;
+   cfg_h<=0;cfg_w<=0;cfg_cin<=0;cfg_cout<=0;cfg_kh<=0;cfg_kw<=0;cfg_relu<=0;
    pix<=0;tap<=0;oy<=0;ox<=0;ky<=0;kx<=0;ic<=0;
    out_w<=0;out_h<=0;num_pixels<=0;num_taps<=0;in_base<=0;
    ctrl_read<=0; rd_region<=0;rd_bank<=0;
-   for(k=0;k<16;k=k+1)begin acc[k]<=0; biases[k]<=0;pool_max[k]<=32'sh80000000;end
+   for(k=0;k<16;k=k+1)begin acc[k]<=0; biases[k]<=0;end
   end else begin
    if(rd_req) begin
     rd_region<=region;rd_bank<=bank;
@@ -112,8 +99,7 @@ module int8_conv_mmio #(
        2:ctrl_read<=cfg_h; 3:ctrl_read<=cfg_w;
        4:ctrl_read<=cfg_cin;5:ctrl_read<=cfg_cout;
        6:ctrl_read<=cfg_kh;7:ctrl_read<=cfg_kw;
-       16:ctrl_read<=32'h4d414332;
-       17:ctrl_read<=32'h504f4f4c;  
+       16:ctrl_read<=32'h4d414332;  
        default:ctrl_read<=0;
       endcase
      3'd1:ctrl_read<=0; // input RAM read port value available via in_data next cycle
@@ -128,23 +114,13 @@ module int8_conv_mmio #(
       3'd0:case(bus_addr[7:2])
        0:begin
         cfg_relu<=bus_wdata[1];
-        if(bus_wdata[2]) begin
-         done<=0;error<=0;
-         if(state!=IDLE || out_w==0 || out_h==0 || out_w[0] || out_h[0]) error<=1;
-         else begin
-          pool_index<=0;pool_x<=0;pool_y<=0;pool_row_base<=0;pool_phase<=0;
-          pool_pixels<=(out_w >> 1)*(out_h >> 1);
-          for(k=0;k<16;k=k+1) pool_max[k]<=32'sh80000000;
-          state<=POOL_READ;
-         end
-        end else if(bus_wdata[0])begin
+        if(bus_wdata[0])begin
          done<=0;error<=0;
          if(state!=IDLE || cfg_h==0 || cfg_w==0 || cfg_cin==0 || cfg_cout==0 || cfg_cout>16 ||
             cfg_kh==0 || cfg_kw==0 || cfg_kh>cfg_h || cfg_kw>cfg_w ||
             cfg_h*cfg_w*cfg_cin>MAX_INPUT || cfg_kh*cfg_kw*cfg_cin>MAX_TAPS ||
             (cfg_h-cfg_kh+1)*(cfg_w-cfg_kw+1)>MAX_PIXELS) error<=1;
          else begin
-          cfg_accumulate<=bus_wdata[3];
           pix<=0;tap<=0;oy<=0;ox<=0;ky<=0;kx<=0;ic<=0;
           out_w<=cfg_w-cfg_kw+1;out_h<=cfg_h-cfg_kh+1;
           num_pixels<=(cfg_h-cfg_kh+1)*(cfg_w-cfg_kw+1);
@@ -175,7 +151,7 @@ module int8_conv_mmio #(
      MAC:begin
        for(k=0;k<16;k=k+1)
          if(k<cfg_cout) acc[k]<=acc[k]+$signed(in_data)*$signed(weight_data[k]);
-       if(tap==num_taps-1)state<=cfg_accumulate ? ACC_READ : STORE;
+       if(tap==num_taps-1)state<=STORE;
        else begin
         tap<=tap+1;
         ic<=next_ic;
@@ -184,7 +160,6 @@ module int8_conv_mmio #(
         state<=MAC;
        end
      end
-     ACC_READ:state<=STORE;
      STORE:begin
        if(pix==num_pixels-1)begin state<=IDLE;done<=1;end
        else begin
@@ -192,25 +167,6 @@ module int8_conv_mmio #(
         if(ox==out_w-1)begin ox<=0;oy<=oy+1;end
         else ox<=ox+1;
         state<=PREP;
-       end
-     end
-     POOL_READ:state<=POOL_CAPTURE;
-     POOL_CAPTURE:begin
-       for(k=0;k<16;k=k+1)
-         if(k<cfg_cout && $signed(output_data[k])>pool_max[k]) pool_max[k]<=output_data[k];
-       if(pool_phase==2'd3) state<=POOL_WRITE;
-       else begin pool_phase<=pool_phase+2'd1;state<=POOL_READ;end
-     end
-     POOL_WRITE:begin
-       if(pool_index==pool_pixels-1) begin state<=IDLE;done<=1;end
-       else begin
-        pool_index<=pool_index+16'd1;
-        if(pool_x==(out_w>>1)-1)begin
-          pool_x<=0;pool_y<=pool_y+16'd1;pool_row_base<=pool_row_base+(out_w<<1);
-        end else pool_x<=pool_x+16'd1;
-        pool_phase<=0;
-        for(k=0;k<16;k=k+1)pool_max[k]<=32'sh80000000;
-        state<=POOL_READ;
        end
      end
      default:state<=IDLE;
