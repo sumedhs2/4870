@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+
+WORKSPACE_DIR="workspace"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -workspace_dir)
+      WORKSPACE_DIR="$2"
+      shift
+      ;;
+  esac
+  shift
+done
+
+. /remote/Xilinx/2020.1/Vitis/2020.1/settings64.sh
+make -C ${WORKSPACE_DIR}/mlp/Debug mlp.elf
+CFLAGS="-O3 -g -c -fmessage-length=0 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -ftree-vectorize -funsafe-math-optimizations" \
+ARM_CC_FLAGS="-O3 -g -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -ftree-vectorize -funsafe-math-optimizations"

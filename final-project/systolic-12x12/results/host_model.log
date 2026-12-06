@@ -1,0 +1,94 @@
+
+=== LAB7 ACTUAL MODEL DATA: FPGA INT8 DMA VALIDATION ===
+64x64x3, six convolutions, three pools, two dense layers
+Parameters: FP32 course model quantized to INT8
+
+--- IMAGE 1 / 3 ---
+[FP32 reference] image_0: class=163 probability=0.146
+[PASS] CONV1 115200/115200 values mode=1
+[PASS] CONV2 100352/100352 values mode=1
+[PASS] CONV3 43264/43264 values mode=1
+[PASS] CONV4 36864/36864 values mode=1
+[PASS] CONV5 6400/6400 values mode=1
+[PASS] CONV6 8192/8192 values mode=1
+[PASS] INT8_DMA_PRECHECK 200/200 logits identical
+[PASS] CONV1 115200/115200 values mode=2
+[PASS] CONV2 25088/25088 values mode=2 fused maxpool
+[PASS] CONV3 43264/43264 values mode=2
+[PASS] CONV4 9216/9216 values mode=2 fused maxpool
+[PASS] CONV5 6400/6400 values mode=2
+[PASS] CONV6 2048/2048 values mode=2 fused maxpool
+[PASS] INT8_DMA_FULL_PRECHECK 200/200 logits identical
+[RESULT] image=0 mode=0 time=47024 us tiles=0 channel_passes=0 topclass=163
+  INT8 softmax topclass probability=0.116
+[PASS] INT8_DMA_CONV 200/200 logits identical
+[RESULT] image=0 mode=1 time=67353 us tiles=362 channel_passes=128 topclass=163
+  INT8 softmax topclass probability=0.116
+  upload=272 us execute=60 us readback=2043 us
+[PASS] INT8_DMA_FULL 200/200 logits identical
+[RESULT] image=0 mode=2 time=63472 us tiles=637 channel_passes=157 topclass=163
+  INT8 softmax topclass probability=0.116
+  upload=527 us execute=96 us readback=346 us
+[MATCH] image_0 INT8 class 163 matches original FP32 prediction
+
+--- IMAGE 2 / 3 ---
+[FP32 reference] image_1: class=160 probability=0.069
+[PASS] CONV1 115200/115200 values mode=1
+[PASS] CONV2 100352/100352 values mode=1
+[PASS] CONV3 43264/43264 values mode=1
+[PASS] CONV4 36864/36864 values mode=1
+[PASS] CONV5 6400/6400 values mode=1
+[PASS] CONV6 8192/8192 values mode=1
+[PASS] INT8_DMA_PRECHECK 200/200 logits identical
+[PASS] CONV1 115200/115200 values mode=2
+[PASS] CONV2 25088/25088 values mode=2 fused maxpool
+[PASS] CONV3 43264/43264 values mode=2
+[PASS] CONV4 9216/9216 values mode=2 fused maxpool
+[PASS] CONV5 6400/6400 values mode=2
+[PASS] CONV6 2048/2048 values mode=2 fused maxpool
+[PASS] INT8_DMA_FULL_PRECHECK 200/200 logits identical
+[RESULT] image=1 mode=0 time=45464 us tiles=0 channel_passes=0 topclass=160
+  INT8 softmax topclass probability=0.068
+[PASS] INT8_DMA_CONV 200/200 logits identical
+[RESULT] image=1 mode=1 time=66464 us tiles=362 channel_passes=128 topclass=160
+  INT8 softmax topclass probability=0.068
+  upload=300 us execute=46 us readback=2031 us
+[PASS] INT8_DMA_FULL 200/200 logits identical
+[RESULT] image=1 mode=2 time=63246 us tiles=637 channel_passes=157 topclass=160
+  INT8 softmax topclass probability=0.068
+  upload=576 us execute=81 us readback=342 us
+[MATCH] image_1 INT8 class 160 matches original FP32 prediction
+
+--- IMAGE 3 / 3 ---
+[FP32 reference] image_2: class=40 probability=0.144
+[PASS] CONV1 115200/115200 values mode=1
+[PASS] CONV2 100352/100352 values mode=1
+[PASS] CONV3 43264/43264 values mode=1
+[PASS] CONV4 36864/36864 values mode=1
+[PASS] CONV5 6400/6400 values mode=1
+[PASS] CONV6 8192/8192 values mode=1
+[PASS] INT8_DMA_PRECHECK 200/200 logits identical
+[PASS] CONV1 115200/115200 values mode=2
+[PASS] CONV2 25088/25088 values mode=2 fused maxpool
+[PASS] CONV3 43264/43264 values mode=2
+[PASS] CONV4 9216/9216 values mode=2 fused maxpool
+[PASS] CONV5 6400/6400 values mode=2
+[PASS] CONV6 2048/2048 values mode=2 fused maxpool
+[PASS] INT8_DMA_FULL_PRECHECK 200/200 logits identical
+[RESULT] image=2 mode=0 time=46077 us tiles=0 channel_passes=0 topclass=40
+  INT8 softmax topclass probability=0.167
+[PASS] INT8_DMA_CONV 200/200 logits identical
+[RESULT] image=2 mode=1 time=68020 us tiles=362 channel_passes=128 topclass=40
+  INT8 softmax topclass probability=0.167
+  upload=314 us execute=51 us readback=2079 us
+[PASS] INT8_DMA_FULL 200/200 logits identical
+[RESULT] image=2 mode=2 time=66157 us tiles=637 channel_passes=157 topclass=40
+  INT8 softmax topclass probability=0.167
+  upload=587 us execute=112 us readback=365 us
+[MATCH] image_2 INT8 class 40 matches original FP32 prediction
+MobileNetV2-shaped block CPU=3239 us mesh=2097 us matches=4704/4704
+
+[SUMMARY] image_count=3 CPU/FPGA numerical equivalence=PASS
+[SUMMARY] cumulative CPU=138565 us DMA conv=201837 us DMA full=192875 us
+[SUMMARY] FP32-to-INT8 top-1 prediction agreement=3/3 (NOT classification accuracy)
+RESULT: PASS: 3 images, all FPGA outputs match INT8 CPU reference; checksum=000128ce

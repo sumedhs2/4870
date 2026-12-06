@@ -1,0 +1,47 @@
+Vivado Simulator 2020.1
+Copyright 1986-1999, 2001-2020 Xilinx, Inc. All Rights Reserved.
+Running: /remote/Xilinx/2020.1/Vivado/2020.1/bin/unwrapped/lnx64.o/xelab tb_int8_systolic -s tb_int8_systolic 
+Multi-threading is on. Using 18 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling architecture rtl of entity work.int8_systolic_mesh [\int8_systolic_mesh(n=10)\]
+Compiling module work.int8_conv_mmio(ARRAY_SIZE=10)
+Compiling module work.systolic_case(N=10)
+Compiling architecture rtl of entity work.int8_systolic_mesh [int8_systolic_mesh_default]
+Compiling module work.int8_conv_mmio_default
+Compiling module work.systolic_case_default
+Compiling module work.tb_int8_systolic
+Built simulation snapshot tb_int8_systolic
+
+****** Webtalk v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source /home/sumedhs/team3-mesh-sim.V1eh7B/xsim.dir/tb_int8_systolic/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Fri Dec  4 20:47:06 2026...
+
+****** xsim v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/tb_int8_systolic/xsim_script.tcl
+# xsim {tb_int8_systolic} -autoloadwcfg -runall
+Vivado Simulator 2020.1
+Time resolution is 1 ps
+run -all
+Systolic 10x10 passed
+Systolic 12x12 passed
+INT8_SYSTOLIC_PASS
+$finish called at time : 64400 ns : File "/home/sumedhs/Downloads/lab7_hw_sw_group3_set/team3_systolic_12x12/project/tests/tb_int8_systolic.sv" Line 103
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 20:47:12 2026...

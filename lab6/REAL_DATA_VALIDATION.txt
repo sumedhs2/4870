@@ -1,0 +1,24 @@
+Actual model data validation (image_0.bin)
+=========================================
+
+Checked on Linux x86_64 with GCC C++17 Release (-O3). The archive includes
+weights/biases, image_0, image_1, image_2, and saved per-layer reference outputs.
+
+FP32, tiled execution vs saved image_0 reference outputs:
+ max absolute difference across all 11 compute layers: 4.1723251e-6
+ final softmax (200 elements) max absolute difference: 1.3411045e-7
+
+INT8, tiled execution vs saved FP32 image_0 reference outputs:
+ final softmax (200 elements) max absolute difference: 0.029519096
+ maximum over all tested layers: 0.26608807 (dense hidden layer)
+
+INT8, optimized modes vs INT8 naive:
+ final softmax maximum absolute difference displayed as 0.0000
+ in the full inference runner. Additional layerwise synthetic tests passed.
+
+Explicit VNNI (AVX512-VNNI + AVX512VL) was compiled, exercised on real
+weights and image_0 on a CPU with those flags and matched naive at the
+reported final output. Host timings are not meaningful for lab leaderboard.
+
+Warning: These checks are for image_0 on the testing host, NOT validation
+of the full dataset, ZedBoard build, or leaderboard performance.

@@ -11,7 +11,7 @@
 
 #if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
 #include <immintrin.h>
-#elif defined(__ARM_NEON__) || defined(__aarch64__)
+#elif defined(__ARM_NEON) || defined(__ARM_NEON__) || defined(__aarch64__)
 #include <arm_neon.h>
 #endif
 
@@ -412,8 +412,51 @@ void DenseLayer::computeSIMD(const LayerData& dataIn) const {
     applyActivation(logits);
     for (size_t j = 0; j < outCount; ++j)
         getOutputData().get<fp32>(j) = logits[j];
+#elif defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
+    if (quant::getBits() >= 32) {
+        computeTiled(dataIn);
+        return;
+    }
+
+    const size_t inCount = dataIn.getParams().flat_count();
+    const size_t outCount = getOutputParams().flat_count();
+    if (inCount != weightParam.dims[0] || outCount != weightParam.dims[1])
+        throw std::runtime_error("Dense layer weight shape does not match input/output size");
+
+    const auto qc = getDenseCache(this, weightData, biasData, inCount, outCount,
+                                  getQuantParams(), quant::getBits(), true);
+    std::vector<int8_t> input(inCount);
+    for (size_t i = 0; i < inCount; ++i)
+        input[i] = quant::quantizeix(qc->Si, dataIn.get<fp32>(i), qc->zi);
+
+    std::vector<fp32> logits(outCount);
+    parallelFor(outCount, 16, [&](size_t begin, size_t end) {
+        for (size_t j = begin; j < end; ++j) {
+            int32x4_t acc = vdupq_n_s32(0);
+            const int8_t* weights = qc->wT.data() + j * inCount;
+            size_t i = 0;
+            for (; i + 16 <= inCount; i += 16) {
+                const int8x16_t x = vld1q_s8(input.data() + i);
+                const int8x16_t w = vld1q_s8(weights + i);
+                acc = vdotq_s32(acc, x, w);
+            }
+            if (i < inCount) {
+                alignas(16) int8_t xbuf[16] = {};
+                alignas(16) int8_t wbuf[16] = {};
+                const size_t count = inCount - i;
+                std::memcpy(xbuf, input.data() + i, count);
+                std::memcpy(wbuf, weights + i, count);
+                acc = vdotq_s32(acc, vld1q_s8(xbuf), vld1q_s8(wbuf));
+            }
+            const int32_t sum = qc->biasFold[j] + vaddvq_s32(acc);
+            logits[j] = static_cast<float>(sum) * qc->invSb;
+        }
+    });
+    applyActivation(logits);
+    for (size_t j = 0; j < outCount; ++j)
+        getOutputData().get<fp32>(j) = logits[j];
 #else
-    // No VNNI on this target. The tiled path is portable and preserves softmax.
+    // No VNNI/DotProd on this target. The tiled path is portable and preserves softmax.
     computeTiled(dataIn);
 #endif
 }

@@ -1,0 +1,36 @@
+Vivado Simulator 2020.1
+Copyright 1986-1999, 2001-2020 Xilinx, Inc. All Rights Reserved.
+Running: /remote/Xilinx/2020.1/Vivado/2020.1/bin/unwrapped/lnx64.o/xelab tb_dma_bridge -s tb_dma_bridge 
+Multi-threading is on. Using 18 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.int8_dma_stream_bridge
+Compiling module work.tb_dma_bridge
+Built simulation snapshot tb_dma_bridge
+
+****** Webtalk v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source /home/sumedhs/team3-mesh-sim.V1eh7B/xsim.dir/tb_dma_bridge/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Fri Dec  4 20:47:21 2026...
+
+****** xsim v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/tb_dma_bridge/xsim_script.tcl
+# xsim {tb_dma_bridge} -autoloadwcfg -runall
+Vivado Simulator 2020.1
+Time resolution is 1 ps
+run -all
+DMA_BRIDGE_PASS
+$finish called at time : 781 ns : File "/home/sumedhs/Downloads/lab7_hw_sw_group3_set/team3_systolic_12x12/project/tests/tb_dma_bridge.sv" Line 89
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 20:47:26 2026...

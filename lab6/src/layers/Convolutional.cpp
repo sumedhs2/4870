@@ -10,13 +10,17 @@
 
 #if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)
 #include <immintrin.h>
-#elif defined(__ARM_NEON__) || defined(__aarch64__)
+#elif defined(__ARM_NEON) || defined(__ARM_NEON__) || defined(__aarch64__)
 #include <arm_neon.h>
 #endif
 
-// Optional ARMv7 NEON kernel: enable explicitly after verifying it on the ZedBoard.
-// Compile with -DLAB6_ENABLE_NEON -mfpu=neon on Cortex-A9.
-#if defined(LAB6_ENABLE_NEON) && defined(__ARM_NEON__) && !(defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86))
+// ARMv8.2-A DotProd kernel (e.g. Google Tensor G1 Cortex-X1/A76/A55):
+// active automatically when compiled with -march=armv8.2-a+dotprod.
+#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
+#define CONV_DOTPROD 1
+// Optional NEON widening kernel: enable explicitly with -DLAB6_ENABLE_NEON.
+#elif defined(LAB6_ENABLE_NEON) && (defined(__ARM_NEON) || defined(__ARM_NEON__)) && \
+    !(defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86))
 #define CONV_NEON 1
 #endif
 
@@ -156,8 +160,13 @@ std::shared_ptr<const QuantCache> getCache(const void* key, const WD& weights, c
                     sumW += w;
                     c->wp[(((m / 8) * c->n4 + k / 4) * 8 + (m % 8)) * 4 + (k % 4)] = w;
                 }
-                // input is stored as (x + 128) unsigned, so subtract (zi + 128) * sum(w)
+#if defined(CONV_DOTPROD)
+                // ARM64 SDOT uses signed int8 input xq directly, so subtract zi * sum(w).
+                c->biasFold[m] = c->bq[m] - static_cast<int32_t>(c->zi) * sumW;
+#else
+                // x86 VNNI stores input as (x + 128) unsigned, so subtract (zi + 128) * sum(w).
                 c->biasFold[m] = c->bq[m] - (static_cast<int32_t>(c->zi) + 128) * sumW;
+#endif
             }
             c->simd = true;
 #endif
@@ -272,6 +281,55 @@ inline void vnniBlock(const uint8_t* win, size_t winStride, size_t n4, size_t Mb
             } else {
                 float tmp[8];
                 _mm256_storeu_ps(tmp, v);
+                for (size_t l = 0; m + l < M; ++l) out[j * M + m + l] = tmp[l];
+            }
+        }
+    }
+}
+#endif
+
+#if defined(CONV_DOTPROD)
+// ARMv8.2-A DotProd kernel (Google Tensor G1): signed int8 x int8 -> int32 SDOT (vdotq_s32).
+// Every packed-weight load is reused PB times across adjacent output pixels in the same row.
+template <int PB>
+inline void dotprodBlock(const int8_t* win, size_t winStride, size_t n4, size_t Mb, const int8_t* wp,
+                         const int32_t* bias, float invSb, size_t M, float* out) {
+    const float32x4_t vinv = vdupq_n_f32(invSb);
+    const float32x4_t zero = vdupq_n_f32(0.0f);
+
+    for (size_t mb = 0; mb < Mb; ++mb) {
+        int32x4_t lo[PB], hi[PB];
+        const int32x4_t b0 = vld1q_s32(bias + mb * 8);
+        const int32x4_t b1 = vld1q_s32(bias + mb * 8 + 4);
+        for (int j = 0; j < PB; ++j) {
+            lo[j] = b0;
+            hi[j] = b1;
+        }
+
+        const int8_t* wptr = wp + mb * n4 * 32;
+        for (size_t kk = 0; kk < n4; ++kk) {
+            const int8x16_t wv0 = vld1q_s8(wptr + kk * 32);
+            const int8x16_t wv1 = vld1q_s8(wptr + kk * 32 + 16);
+            for (int j = 0; j < PB; ++j) {
+                int32_t four;
+                std::memcpy(&four, win + j * winStride + kk * 4, 4);
+                const int8x16_t xv = vreinterpretq_s8_s32(vdupq_n_s32(four));
+                lo[j] = vdotq_s32(lo[j], xv, wv0);
+                hi[j] = vdotq_s32(hi[j], xv, wv1);
+            }
+        }
+
+        const size_t m = mb * 8;
+        for (int j = 0; j < PB; ++j) {
+            float32x4_t a = vmaxq_f32(vmulq_f32(vcvtq_f32_s32(lo[j]), vinv), zero);
+            float32x4_t b = vmaxq_f32(vmulq_f32(vcvtq_f32_s32(hi[j]), vinv), zero);
+            if (m + 8 <= M) {
+                vst1q_f32(out + j * M + m, a);
+                vst1q_f32(out + j * M + m + 4, b);
+            } else {
+                float tmp[8];
+                vst1q_f32(tmp, a);
+                vst1q_f32(tmp + 4, b);
                 for (size_t l = 0; m + l < M; ++l) out[j * M + m + l] = tmp[l];
             }
         }
@@ -583,6 +641,71 @@ void ConvolutionalLayer::computeSIMD(const LayerData& dataIn) const {
                 default:
                     vnniBlock<1>(win.data(), winStride, n4, Mb, qc->wp.data(), qc->biasFold.data(), qc->invSb, M,
                                  out.data());
+                    break;
+            }
+
+            for (size_t j = 0; j < pb; ++j)
+                for (size_t m = 0; m < M; ++m) store(idx + j, m, out[j * M + m]);
+
+            idx += pb;
+        }
+    });
+#elif defined(CONV_DOTPROD)
+    if (quant::getBits() >= 32) {
+        computeThreaded(dataIn);
+        return;
+    }
+
+    const auto& inDims = dataIn.getParams().dims;
+    const auto& outDims = getOutputParams().dims;
+    const auto& wDims = weightData.getParams().dims;
+    const quant::QuantParams& qp = getQuantParams();
+
+    const ConvDims d{inDims[0], inDims[1], inDims[2], outDims[0], outDims[1], outDims[2], wDims[0], wDims[1]};
+    const int bits = quant::getBits();
+
+    const auto qc = getCache(this, weightData, biasData, d.R, d.S, d.C, d.M, qp, bits, true);
+
+    const size_t N = d.H * d.W * d.C;
+    std::vector<int8_t> xq(N);
+    parallelFor(N, 1 << 15, [&](size_t b, size_t e) {
+        for (size_t i = b; i < e; ++i) xq[i] = quant::quantizeix(qc->Si, dataIn.get<fp32>(i), qc->zi);
+    });
+
+    const size_t SC = d.S * d.C;
+    const size_t n4 = qc->n4;
+    const size_t Mb = qc->Mb;
+    const size_t winStride = n4 * 4;
+    const size_t M = d.M;
+
+    auto store = [&](size_t idx, size_t m, float v) { getOutputData().get<fp32>(idx * M + m) = v; };
+
+    parallelFor(d.outH * d.outW, 8, [&](size_t b, size_t e) {
+        std::vector<int8_t> win(4 * winStride, 0);
+        std::vector<float> out(4 * M);
+
+        size_t idx = b;
+        while (idx < e) {
+            const size_t p = idx / d.outW, q = idx % d.outW;
+            const size_t avail = std::min(e, (p + 1) * d.outW) - idx;
+            const size_t pb = (avail >= 4) ? 4 : (avail >= 2 ? 2 : 1);
+
+            for (size_t j = 0; j < pb; ++j)
+                for (size_t r = 0; r < d.R; ++r)
+                    std::memcpy(&win[j * winStride + r * SC], &xq[((p + r) * d.W + (q + j)) * d.C], SC);
+
+            switch (pb) {
+                case 4:
+                    dotprodBlock<4>(win.data(), winStride, n4, Mb, qc->wp.data(), qc->biasFold.data(), qc->invSb, M,
+                                    out.data());
+                    break;
+                case 2:
+                    dotprodBlock<2>(win.data(), winStride, n4, Mb, qc->wp.data(), qc->biasFold.data(), qc->invSb, M,
+                                    out.data());
+                    break;
+                default:
+                    dotprodBlock<1>(win.data(), winStride, n4, Mb, qc->wp.data(), qc->biasFold.data(), qc->invSb, M,
+                                    out.data());
                     break;
             }
 

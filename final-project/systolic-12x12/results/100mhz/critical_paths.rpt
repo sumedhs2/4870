@@ -1,0 +1,994 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.1 (lin64) Build 2902540 Wed May 27 19:54:35 MDT 2020
+| Date         : Fri Dec  4 20:56:12 2026
+| Host         : xilinx-3.ece.iastate.edu running 64-bit unknown
+| Command      : report_timing -delay_type max -max_paths 10 -file /home/sumedhs/team3-mesh-100.xXnx6a/build_reports/critical_paths.rpt
+| Design       : conv_accelerator_bd_wrapper
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+----------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -4.541ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_pixel_reg[9]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.706ns  (logic 8.967ns (60.977%)  route 5.739ns (39.023%))
+  Logic Levels:           15  (CARRY4=7 DSP48E1=2 LUT2=2 LUT4=2 LUT6=2)
+  Clock Path Skew:        0.488ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.672ns = ( 13.672 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.322ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           1.781     3.322    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_2_alias
+    SLICE_X101Y87        FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X101Y87        FDRE (Prop_fdre_C_Q)         0.456     3.778 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/Q
+                         net (fo=25, routed)          0.622     4.400    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg_n_0_[2]
+    SLICE_X95Y87         LUT2 (Prop_lut2_I0_O)        0.124     4.524 r  conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_lopt_merged/O
+                         net (fo=2, routed)           0.527     5.051    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_n_0
+    SLICE_X94Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.447 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     5.447    conv_accelerator_bd_i/int8_conv_0/state3__0_i_2_n_0
+    SLICE_X94Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.564 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.564    conv_accelerator_bd_i/int8_conv_0/state3__0_i_1_n_0
+    SLICE_X94Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323     5.887 r  conv_accelerator_bd_i/int8_conv_0/state3_i_1/O[1]
+                         net (fo=31, routed)          0.827     6.714    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state40_in[16]
+    DSP48_X3Y35          DSP48E1 (Prop_dsp48e1_A[9]_PCOUT[47])
+                                                      4.218    10.932 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    10.934    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0_n_106
+    DSP48_X3Y36          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    12.452 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1/P[0]
+                         net (fo=2, routed)           0.811    13.263    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1_n_105
+    SLICE_X91Y88         LUT2 (Prop_lut2_I0_O)        0.124    13.387 r  conv_accelerator_bd_i/int8_conv_0/error_i_38/O
+                         net (fo=1, routed)           0.000    13.387    conv_accelerator_bd_i/int8_conv_0/error_i_38_n_0
+    SLICE_X91Y88         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.937 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_20/CO[3]
+                         net (fo=1, routed)           0.000    13.937    conv_accelerator_bd_i/int8_conv_0/error_reg_i_20_n_0
+    SLICE_X91Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.051 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_39/CO[3]
+                         net (fo=1, routed)           0.000    14.051    conv_accelerator_bd_i/int8_conv_0/error_reg_i_39_n_0
+    SLICE_X91Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.165 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_22/CO[3]
+                         net (fo=1, routed)           0.000    14.165    conv_accelerator_bd_i/int8_conv_0/error_reg_i_22_n_0
+    SLICE_X91Y91         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    14.404 f  conv_accelerator_bd_i/int8_conv_0/error_reg_i_35/O[2]
+                         net (fo=3, routed)           0.770    15.174    conv_accelerator_bd_i/int8_conv_0/error_reg_i_35_n_5
+    SLICE_X90Y88         LUT4 (Prop_lut4_I0_O)        0.302    15.476 f  conv_accelerator_bd_i/int8_conv_0/error_i_53/O
+                         net (fo=2, routed)           0.313    15.789    conv_accelerator_bd_i/int8_conv_0/error_i_53_n_0
+    SLICE_X91Y87         LUT6 (Prop_lut6_I3_O)        0.124    15.913 r  conv_accelerator_bd_i/int8_conv_0/i_5_LOPT_REMAP_3_comp/O
+                         net (fo=4, routed)           0.480    16.394    conv_accelerator_bd_i/int8_conv_0/i_5/O_n_3
+    SLICE_X91Y83         LUT4 (Prop_lut4_I3_O)        0.124    16.518 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_3_comp_1/O
+                         net (fo=1, routed)           0.820    17.338    conv_accelerator_bd_i/int8_conv_0/error_i_3_n_0_repN_1
+    SLICE_X93Y80         LUT6 (Prop_lut6_I5_O)        0.124    17.462 r  conv_accelerator_bd_i/int8_conv_0/setup_row[3]_i_1_comp/O
+                         net (fo=48, routed)          0.566    18.028    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/setup_row
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_pixel_reg[9]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.597    13.672    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_pixel_reg[9]/C
+                         clock pessimism              0.138    13.810    
+                         clock uncertainty           -0.154    13.656    
+    SLICE_X98Y80         FDRE (Setup_fdre_C_CE)      -0.169    13.487    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_pixel_reg[9]
+  -------------------------------------------------------------------
+                         required time                         13.487    
+                         arrival time                         -18.028    
+  -------------------------------------------------------------------
+                         slack                                 -4.541    
+
+Slack (VIOLATED) :        -4.541ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[10]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.706ns  (logic 8.967ns (60.977%)  route 5.739ns (39.023%))
+  Logic Levels:           15  (CARRY4=7 DSP48E1=2 LUT2=2 LUT4=2 LUT6=2)
+  Clock Path Skew:        0.488ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.672ns = ( 13.672 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.322ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           1.781     3.322    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_2_alias
+    SLICE_X101Y87        FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X101Y87        FDRE (Prop_fdre_C_Q)         0.456     3.778 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/Q
+                         net (fo=25, routed)          0.622     4.400    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg_n_0_[2]
+    SLICE_X95Y87         LUT2 (Prop_lut2_I0_O)        0.124     4.524 r  conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_lopt_merged/O
+                         net (fo=2, routed)           0.527     5.051    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_n_0
+    SLICE_X94Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.447 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     5.447    conv_accelerator_bd_i/int8_conv_0/state3__0_i_2_n_0
+    SLICE_X94Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.564 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.564    conv_accelerator_bd_i/int8_conv_0/state3__0_i_1_n_0
+    SLICE_X94Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323     5.887 r  conv_accelerator_bd_i/int8_conv_0/state3_i_1/O[1]
+                         net (fo=31, routed)          0.827     6.714    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state40_in[16]
+    DSP48_X3Y35          DSP48E1 (Prop_dsp48e1_A[9]_PCOUT[47])
+                                                      4.218    10.932 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    10.934    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0_n_106
+    DSP48_X3Y36          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    12.452 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1/P[0]
+                         net (fo=2, routed)           0.811    13.263    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1_n_105
+    SLICE_X91Y88         LUT2 (Prop_lut2_I0_O)        0.124    13.387 r  conv_accelerator_bd_i/int8_conv_0/error_i_38/O
+                         net (fo=1, routed)           0.000    13.387    conv_accelerator_bd_i/int8_conv_0/error_i_38_n_0
+    SLICE_X91Y88         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.937 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_20/CO[3]
+                         net (fo=1, routed)           0.000    13.937    conv_accelerator_bd_i/int8_conv_0/error_reg_i_20_n_0
+    SLICE_X91Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.051 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_39/CO[3]
+                         net (fo=1, routed)           0.000    14.051    conv_accelerator_bd_i/int8_conv_0/error_reg_i_39_n_0
+    SLICE_X91Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.165 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_22/CO[3]
+                         net (fo=1, routed)           0.000    14.165    conv_accelerator_bd_i/int8_conv_0/error_reg_i_22_n_0
+    SLICE_X91Y91         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    14.404 f  conv_accelerator_bd_i/int8_conv_0/error_reg_i_35/O[2]
+                         net (fo=3, routed)           0.770    15.174    conv_accelerator_bd_i/int8_conv_0/error_reg_i_35_n_5
+    SLICE_X90Y88         LUT4 (Prop_lut4_I0_O)        0.302    15.476 f  conv_accelerator_bd_i/int8_conv_0/error_i_53/O
+                         net (fo=2, routed)           0.313    15.789    conv_accelerator_bd_i/int8_conv_0/error_i_53_n_0
+    SLICE_X91Y87         LUT6 (Prop_lut6_I3_O)        0.124    15.913 r  conv_accelerator_bd_i/int8_conv_0/i_5_LOPT_REMAP_3_comp/O
+                         net (fo=4, routed)           0.480    16.394    conv_accelerator_bd_i/int8_conv_0/i_5/O_n_3
+    SLICE_X91Y83         LUT4 (Prop_lut4_I3_O)        0.124    16.518 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_3_comp_1/O
+                         net (fo=1, routed)           0.820    17.338    conv_accelerator_bd_i/int8_conv_0/error_i_3_n_0_repN_1
+    SLICE_X93Y80         LUT6 (Prop_lut6_I5_O)        0.124    17.462 r  conv_accelerator_bd_i/int8_conv_0/setup_row[3]_i_1_comp/O
+                         net (fo=48, routed)          0.566    18.028    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/setup_row
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[10]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.597    13.672    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[10]/C
+                         clock pessimism              0.138    13.810    
+                         clock uncertainty           -0.154    13.656    
+    SLICE_X98Y80         FDRE (Setup_fdre_C_CE)      -0.169    13.487    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[10]
+  -------------------------------------------------------------------
+                         required time                         13.487    
+                         arrival time                         -18.028    
+  -------------------------------------------------------------------
+                         slack                                 -4.541    
+
+Slack (VIOLATED) :        -4.541ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.706ns  (logic 8.967ns (60.977%)  route 5.739ns (39.023%))
+  Logic Levels:           15  (CARRY4=7 DSP48E1=2 LUT2=2 LUT4=2 LUT6=2)
+  Clock Path Skew:        0.488ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.672ns = ( 13.672 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.322ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           1.781     3.322    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_2_alias
+    SLICE_X101Y87        FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X101Y87        FDRE (Prop_fdre_C_Q)         0.456     3.778 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/Q
+                         net (fo=25, routed)          0.622     4.400    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg_n_0_[2]
+    SLICE_X95Y87         LUT2 (Prop_lut2_I0_O)        0.124     4.524 r  conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_lopt_merged/O
+                         net (fo=2, routed)           0.527     5.051    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_n_0
+    SLICE_X94Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.447 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     5.447    conv_accelerator_bd_i/int8_conv_0/state3__0_i_2_n_0
+    SLICE_X94Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.564 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.564    conv_accelerator_bd_i/int8_conv_0/state3__0_i_1_n_0
+    SLICE_X94Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323     5.887 r  conv_accelerator_bd_i/int8_conv_0/state3_i_1/O[1]
+                         net (fo=31, routed)          0.827     6.714    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state40_in[16]
+    DSP48_X3Y35          DSP48E1 (Prop_dsp48e1_A[9]_PCOUT[47])
+                                                      4.218    10.932 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    10.934    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0_n_106
+    DSP48_X3Y36          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    12.452 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1/P[0]
+                         net (fo=2, routed)           0.811    13.263    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1_n_105
+    SLICE_X91Y88         LUT2 (Prop_lut2_I0_O)        0.124    13.387 r  conv_accelerator_bd_i/int8_conv_0/error_i_38/O
+                         net (fo=1, routed)           0.000    13.387    conv_accelerator_bd_i/int8_conv_0/error_i_38_n_0
+    SLICE_X91Y88         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.937 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_20/CO[3]
+                         net (fo=1, routed)           0.000    13.937    conv_accelerator_bd_i/int8_conv_0/error_reg_i_20_n_0
+    SLICE_X91Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.051 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_39/CO[3]
+                         net (fo=1, routed)           0.000    14.051    conv_accelerator_bd_i/int8_conv_0/error_reg_i_39_n_0
+    SLICE_X91Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.165 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_22/CO[3]
+                         net (fo=1, routed)           0.000    14.165    conv_accelerator_bd_i/int8_conv_0/error_reg_i_22_n_0
+    SLICE_X91Y91         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    14.404 f  conv_accelerator_bd_i/int8_conv_0/error_reg_i_35/O[2]
+                         net (fo=3, routed)           0.770    15.174    conv_accelerator_bd_i/int8_conv_0/error_reg_i_35_n_5
+    SLICE_X90Y88         LUT4 (Prop_lut4_I0_O)        0.302    15.476 f  conv_accelerator_bd_i/int8_conv_0/error_i_53/O
+                         net (fo=2, routed)           0.313    15.789    conv_accelerator_bd_i/int8_conv_0/error_i_53_n_0
+    SLICE_X91Y87         LUT6 (Prop_lut6_I3_O)        0.124    15.913 r  conv_accelerator_bd_i/int8_conv_0/i_5_LOPT_REMAP_3_comp/O
+                         net (fo=4, routed)           0.480    16.394    conv_accelerator_bd_i/int8_conv_0/i_5/O_n_3
+    SLICE_X91Y83         LUT4 (Prop_lut4_I3_O)        0.124    16.518 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_3_comp_1/O
+                         net (fo=1, routed)           0.820    17.338    conv_accelerator_bd_i/int8_conv_0/error_i_3_n_0_repN_1
+    SLICE_X93Y80         LUT6 (Prop_lut6_I5_O)        0.124    17.462 r  conv_accelerator_bd_i/int8_conv_0/setup_row[3]_i_1_comp/O
+                         net (fo=48, routed)          0.566    18.028    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/setup_row
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.597    13.672    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X98Y80         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[1]/C
+                         clock pessimism              0.138    13.810    
+                         clock uncertainty           -0.154    13.656    
+    SLICE_X98Y80         FDRE (Setup_fdre_C_CE)      -0.169    13.487    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_x_reg[1]
+  -------------------------------------------------------------------
+                         required time                         13.487    
+                         arrival time                         -18.028    
+  -------------------------------------------------------------------
+                         slack                                 -4.541    
+
+Slack (VIOLATED) :        -4.533ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CEB2
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.228ns  (logic 6.977ns (49.036%)  route 7.251ns (50.964%))
+  Logic Levels:           13  (CARRY4=5 DSP48E1=1 LUT4=1 LUT6=6)
+  Clock Path Skew:        0.363ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.772ns = ( 13.772 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.570ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.146     1.687    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101     1.788 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          1.782     3.570    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_1_alias
+    SLICE_X95Y90         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y90         FDRE (Prop_fdre_C_Q)         0.456     4.026 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/Q
+                         net (fo=26, routed)          0.901     4.927    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg_n_0_[1]
+    SLICE_X97Y89         LUT6 (Prop_lut6_I1_O)        0.124     5.051 r  conv_accelerator_bd_i/int8_conv_0/state4_i_55/O
+                         net (fo=2, routed)           0.479     5.529    conv_accelerator_bd_i/int8_conv_0/state4_i_55_n_0
+    SLICE_X92Y89         LUT6 (Prop_lut6_I0_O)        0.124     5.653 r  conv_accelerator_bd_i/int8_conv_0/state4_i_59/O
+                         net (fo=1, routed)           0.000     5.653    conv_accelerator_bd_i/int8_conv_0/state4_i_59_n_0
+    SLICE_X92Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.166 r  conv_accelerator_bd_i/int8_conv_0/state4_i_25/CO[3]
+                         net (fo=1, routed)           0.000     6.166    conv_accelerator_bd_i/int8_conv_0/state4_i_25_n_0
+    SLICE_X92Y90         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.385 r  conv_accelerator_bd_i/int8_conv_0/state4_i_72/O[0]
+                         net (fo=2, routed)           0.590     6.976    conv_accelerator_bd_i/int8_conv_0/state4_i_72_n_7
+    SLICE_X91Y92         LUT4 (Prop_lut4_I2_O)        0.295     7.271 r  conv_accelerator_bd_i/int8_conv_0/state4_i_50/O
+                         net (fo=3, routed)           0.456     7.727    conv_accelerator_bd_i/int8_conv_0/state4_i_50_n_0
+    SLICE_X92Y92         LUT6 (Prop_lut6_I2_O)        0.124     7.851 r  conv_accelerator_bd_i/int8_conv_0/state4_i_17/O
+                         net (fo=2, routed)           0.493     8.343    conv_accelerator_bd_i/int8_conv_0/state4_i_17_n_0
+    SLICE_X93Y90         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     8.741 r  conv_accelerator_bd_i/int8_conv_0/state4_i_3/CO[3]
+                         net (fo=1, routed)           0.000     8.741    conv_accelerator_bd_i/int8_conv_0/state4_i_3_n_0
+    SLICE_X93Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.855 r  conv_accelerator_bd_i/int8_conv_0/state4_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.855    conv_accelerator_bd_i/int8_conv_0/state4_i_2_n_0
+    SLICE_X93Y92         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.077 r  conv_accelerator_bd_i/int8_conv_0/state4_i_1/O[0]
+                         net (fo=1, routed)           0.720     9.797    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state5__0[15]
+    DSP48_X3Y34          DSP48E1 (Prop_dsp48e1_A[15]_P[21])
+                                                      4.016    13.813 f  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4/P[21]
+                         net (fo=2, routed)           1.392    15.205    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4_n_84
+    SLICE_X93Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.329 r  conv_accelerator_bd_i/int8_conv_0/error_i_7_comp/O
+                         net (fo=1, routed)           0.858    16.188    conv_accelerator_bd_i/int8_conv_0/error_i_7_n_0_repN
+    SLICE_X92Y82         LUT6 (Prop_lut6_I5_O)        0.124    16.312 r  conv_accelerator_bd_i/int8_conv_0/i_6_LOPT_REMAP_2_comp/O
+                         net (fo=5, routed)           0.758    17.069    conv_accelerator_bd_i/int8_conv_0/i_6/O_n_2
+    SLICE_X103Y87        LUT6 (Prop_lut6_I5_O)        0.124    17.193 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_6_comp/O
+                         net (fo=68, routed)          0.605    17.798    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_1_n_0
+    DSP48_X4Y36          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CEB2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.697    13.772    conv_accelerator_bd_i/int8_conv_0/aclk
+    DSP48_X4Y36          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CLK
+                         clock pessimism              0.161    13.933    
+                         clock uncertainty           -0.154    13.779    
+    DSP48_X4Y36          DSP48E1 (Setup_dsp48e1_CLK_CEB2)
+                                                     -0.514    13.265    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg
+  -------------------------------------------------------------------
+                         required time                         13.265    
+                         arrival time                         -17.798    
+  -------------------------------------------------------------------
+                         slack                                 -4.533    
+
+Slack (VIOLATED) :        -4.516ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CEA2
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.228ns  (logic 6.977ns (49.036%)  route 7.251ns (50.964%))
+  Logic Levels:           13  (CARRY4=5 DSP48E1=1 LUT4=1 LUT6=6)
+  Clock Path Skew:        0.363ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.772ns = ( 13.772 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.570ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.146     1.687    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101     1.788 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          1.782     3.570    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_1_alias
+    SLICE_X95Y90         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y90         FDRE (Prop_fdre_C_Q)         0.456     4.026 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/Q
+                         net (fo=26, routed)          0.901     4.927    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg_n_0_[1]
+    SLICE_X97Y89         LUT6 (Prop_lut6_I1_O)        0.124     5.051 r  conv_accelerator_bd_i/int8_conv_0/state4_i_55/O
+                         net (fo=2, routed)           0.479     5.529    conv_accelerator_bd_i/int8_conv_0/state4_i_55_n_0
+    SLICE_X92Y89         LUT6 (Prop_lut6_I0_O)        0.124     5.653 r  conv_accelerator_bd_i/int8_conv_0/state4_i_59/O
+                         net (fo=1, routed)           0.000     5.653    conv_accelerator_bd_i/int8_conv_0/state4_i_59_n_0
+    SLICE_X92Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.166 r  conv_accelerator_bd_i/int8_conv_0/state4_i_25/CO[3]
+                         net (fo=1, routed)           0.000     6.166    conv_accelerator_bd_i/int8_conv_0/state4_i_25_n_0
+    SLICE_X92Y90         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.385 r  conv_accelerator_bd_i/int8_conv_0/state4_i_72/O[0]
+                         net (fo=2, routed)           0.590     6.976    conv_accelerator_bd_i/int8_conv_0/state4_i_72_n_7
+    SLICE_X91Y92         LUT4 (Prop_lut4_I2_O)        0.295     7.271 r  conv_accelerator_bd_i/int8_conv_0/state4_i_50/O
+                         net (fo=3, routed)           0.456     7.727    conv_accelerator_bd_i/int8_conv_0/state4_i_50_n_0
+    SLICE_X92Y92         LUT6 (Prop_lut6_I2_O)        0.124     7.851 r  conv_accelerator_bd_i/int8_conv_0/state4_i_17/O
+                         net (fo=2, routed)           0.493     8.343    conv_accelerator_bd_i/int8_conv_0/state4_i_17_n_0
+    SLICE_X93Y90         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     8.741 r  conv_accelerator_bd_i/int8_conv_0/state4_i_3/CO[3]
+                         net (fo=1, routed)           0.000     8.741    conv_accelerator_bd_i/int8_conv_0/state4_i_3_n_0
+    SLICE_X93Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.855 r  conv_accelerator_bd_i/int8_conv_0/state4_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.855    conv_accelerator_bd_i/int8_conv_0/state4_i_2_n_0
+    SLICE_X93Y92         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.077 r  conv_accelerator_bd_i/int8_conv_0/state4_i_1/O[0]
+                         net (fo=1, routed)           0.720     9.797    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state5__0[15]
+    DSP48_X3Y34          DSP48E1 (Prop_dsp48e1_A[15]_P[21])
+                                                      4.016    13.813 f  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4/P[21]
+                         net (fo=2, routed)           1.392    15.205    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4_n_84
+    SLICE_X93Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.329 r  conv_accelerator_bd_i/int8_conv_0/error_i_7_comp/O
+                         net (fo=1, routed)           0.858    16.188    conv_accelerator_bd_i/int8_conv_0/error_i_7_n_0_repN
+    SLICE_X92Y82         LUT6 (Prop_lut6_I5_O)        0.124    16.312 r  conv_accelerator_bd_i/int8_conv_0/i_6_LOPT_REMAP_2_comp/O
+                         net (fo=5, routed)           0.758    17.069    conv_accelerator_bd_i/int8_conv_0/i_6/O_n_2
+    SLICE_X103Y87        LUT6 (Prop_lut6_I5_O)        0.124    17.193 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_6_comp/O
+                         net (fo=68, routed)          0.605    17.798    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_1_n_0
+    DSP48_X4Y36          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CEA2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.697    13.772    conv_accelerator_bd_i/int8_conv_0/aclk
+    DSP48_X4Y36          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg/CLK
+                         clock pessimism              0.161    13.933    
+                         clock uncertainty           -0.154    13.779    
+    DSP48_X4Y36          DSP48E1 (Setup_dsp48e1_CLK_CEA2)
+                                                     -0.497    13.282    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/pool_pixels_reg
+  -------------------------------------------------------------------
+                         required time                         13.282    
+                         arrival time                         -17.798    
+  -------------------------------------------------------------------
+                         slack                                 -4.516    
+
+Slack (VIOLATED) :        -4.504ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[6]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.666ns  (logic 8.967ns (61.142%)  route 5.699ns (38.858%))
+  Logic Levels:           15  (CARRY4=7 DSP48E1=2 LUT2=2 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.485ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.669ns = ( 13.669 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.322ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           1.781     3.322    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_2_alias
+    SLICE_X101Y87        FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X101Y87        FDRE (Prop_fdre_C_Q)         0.456     3.778 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/Q
+                         net (fo=25, routed)          0.622     4.400    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg_n_0_[2]
+    SLICE_X95Y87         LUT2 (Prop_lut2_I0_O)        0.124     4.524 r  conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_lopt_merged/O
+                         net (fo=2, routed)           0.527     5.051    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_n_0
+    SLICE_X94Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.447 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     5.447    conv_accelerator_bd_i/int8_conv_0/state3__0_i_2_n_0
+    SLICE_X94Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.564 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.564    conv_accelerator_bd_i/int8_conv_0/state3__0_i_1_n_0
+    SLICE_X94Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323     5.887 r  conv_accelerator_bd_i/int8_conv_0/state3_i_1/O[1]
+                         net (fo=31, routed)          0.827     6.714    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state40_in[16]
+    DSP48_X3Y35          DSP48E1 (Prop_dsp48e1_A[9]_PCOUT[47])
+                                                      4.218    10.932 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    10.934    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0_n_106
+    DSP48_X3Y36          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    12.452 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1/P[0]
+                         net (fo=2, routed)           0.811    13.263    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1_n_105
+    SLICE_X91Y88         LUT2 (Prop_lut2_I0_O)        0.124    13.387 r  conv_accelerator_bd_i/int8_conv_0/error_i_38/O
+                         net (fo=1, routed)           0.000    13.387    conv_accelerator_bd_i/int8_conv_0/error_i_38_n_0
+    SLICE_X91Y88         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.937 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_20/CO[3]
+                         net (fo=1, routed)           0.000    13.937    conv_accelerator_bd_i/int8_conv_0/error_reg_i_20_n_0
+    SLICE_X91Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.051 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_39/CO[3]
+                         net (fo=1, routed)           0.000    14.051    conv_accelerator_bd_i/int8_conv_0/error_reg_i_39_n_0
+    SLICE_X91Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.165 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_22/CO[3]
+                         net (fo=1, routed)           0.000    14.165    conv_accelerator_bd_i/int8_conv_0/error_reg_i_22_n_0
+    SLICE_X91Y91         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    14.404 f  conv_accelerator_bd_i/int8_conv_0/error_reg_i_35/O[2]
+                         net (fo=3, routed)           0.770    15.174    conv_accelerator_bd_i/int8_conv_0/error_reg_i_35_n_5
+    SLICE_X90Y88         LUT4 (Prop_lut4_I0_O)        0.302    15.476 f  conv_accelerator_bd_i/int8_conv_0/error_i_53/O
+                         net (fo=2, routed)           0.313    15.789    conv_accelerator_bd_i/int8_conv_0/error_i_53_n_0
+    SLICE_X91Y87         LUT6 (Prop_lut6_I3_O)        0.124    15.913 r  conv_accelerator_bd_i/int8_conv_0/i_5_LOPT_REMAP_3_comp/O
+                         net (fo=4, routed)           0.918    16.832    conv_accelerator_bd_i/int8_conv_0/i_5/O_n_3
+    SLICE_X93Y81         LUT5 (Prop_lut5_I3_O)        0.124    16.956 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_3_comp_5/O
+                         net (fo=1, routed)           0.403    17.359    conv_accelerator_bd_i/int8_conv_0/error_i_3_n_0_repN_2
+    SLICE_X93Y81         LUT6 (Prop_lut6_I2_O)        0.124    17.483 r  conv_accelerator_bd_i/int8_conv_0/cursor_row_base[11]_i_1_comp_2/O
+                         net (fo=12, routed)          0.505    17.988    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/CEC
+    SLICE_X90Y79         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.594    13.669    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X90Y79         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[6]/C
+                         clock pessimism              0.138    13.807    
+                         clock uncertainty           -0.154    13.653    
+    SLICE_X90Y79         FDRE (Setup_fdre_C_CE)      -0.169    13.484    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[6]
+  -------------------------------------------------------------------
+                         required time                         13.484    
+                         arrival time                         -17.988    
+  -------------------------------------------------------------------
+                         slack                                 -4.504    
+
+Slack (VIOLATED) :        -4.504ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[8]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.666ns  (logic 8.967ns (61.142%)  route 5.699ns (38.858%))
+  Logic Levels:           15  (CARRY4=7 DSP48E1=2 LUT2=2 LUT4=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        0.485ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.669ns = ( 13.669 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.322ns
+    Clock Pessimism Removal (CPR):    0.138ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           1.781     3.322    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_2_alias
+    SLICE_X101Y87        FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X101Y87        FDRE (Prop_fdre_C_Q)         0.456     3.778 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg[2]/Q
+                         net (fo=25, routed)          0.622     4.400    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_h_reg_n_0_[2]
+    SLICE_X95Y87         LUT2 (Prop_lut2_I0_O)        0.124     4.524 r  conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_lopt_merged/O
+                         net (fo=2, routed)           0.527     5.051    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_36_n_0
+    SLICE_X94Y87         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.396     5.447 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     5.447    conv_accelerator_bd_i/int8_conv_0/state3__0_i_2_n_0
+    SLICE_X94Y88         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.564 r  conv_accelerator_bd_i/int8_conv_0/state3__0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.564    conv_accelerator_bd_i/int8_conv_0/state3__0_i_1_n_0
+    SLICE_X94Y89         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323     5.887 r  conv_accelerator_bd_i/int8_conv_0/state3_i_1/O[1]
+                         net (fo=31, routed)          0.827     6.714    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state40_in[16]
+    DSP48_X3Y35          DSP48E1 (Prop_dsp48e1_A[9]_PCOUT[47])
+                                                      4.218    10.932 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0/PCOUT[47]
+                         net (fo=1, routed)           0.002    10.934    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__0_n_106
+    DSP48_X3Y36          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518    12.452 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1/P[0]
+                         net (fo=2, routed)           0.811    13.263    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state3__1_n_105
+    SLICE_X91Y88         LUT2 (Prop_lut2_I0_O)        0.124    13.387 r  conv_accelerator_bd_i/int8_conv_0/error_i_38/O
+                         net (fo=1, routed)           0.000    13.387    conv_accelerator_bd_i/int8_conv_0/error_i_38_n_0
+    SLICE_X91Y88         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.937 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_20/CO[3]
+                         net (fo=1, routed)           0.000    13.937    conv_accelerator_bd_i/int8_conv_0/error_reg_i_20_n_0
+    SLICE_X91Y89         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.051 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_39/CO[3]
+                         net (fo=1, routed)           0.000    14.051    conv_accelerator_bd_i/int8_conv_0/error_reg_i_39_n_0
+    SLICE_X91Y90         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.165 r  conv_accelerator_bd_i/int8_conv_0/error_reg_i_22/CO[3]
+                         net (fo=1, routed)           0.000    14.165    conv_accelerator_bd_i/int8_conv_0/error_reg_i_22_n_0
+    SLICE_X91Y91         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    14.404 f  conv_accelerator_bd_i/int8_conv_0/error_reg_i_35/O[2]
+                         net (fo=3, routed)           0.770    15.174    conv_accelerator_bd_i/int8_conv_0/error_reg_i_35_n_5
+    SLICE_X90Y88         LUT4 (Prop_lut4_I0_O)        0.302    15.476 f  conv_accelerator_bd_i/int8_conv_0/error_i_53/O
+                         net (fo=2, routed)           0.313    15.789    conv_accelerator_bd_i/int8_conv_0/error_i_53_n_0
+    SLICE_X91Y87         LUT6 (Prop_lut6_I3_O)        0.124    15.913 r  conv_accelerator_bd_i/int8_conv_0/i_5_LOPT_REMAP_3_comp/O
+                         net (fo=4, routed)           0.918    16.832    conv_accelerator_bd_i/int8_conv_0/i_5/O_n_3
+    SLICE_X93Y81         LUT5 (Prop_lut5_I3_O)        0.124    16.956 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_3_comp_5/O
+                         net (fo=1, routed)           0.403    17.359    conv_accelerator_bd_i/int8_conv_0/error_i_3_n_0_repN_2
+    SLICE_X93Y81         LUT6 (Prop_lut6_I2_O)        0.124    17.483 r  conv_accelerator_bd_i/int8_conv_0/cursor_row_base[11]_i_1_comp_2/O
+                         net (fo=12, routed)          0.505    17.988    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/CEC
+    SLICE_X90Y79         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[8]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.594    13.669    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X90Y79         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[8]/C
+                         clock pessimism              0.138    13.807    
+                         clock uncertainty           -0.154    13.653    
+    SLICE_X90Y79         FDRE (Setup_fdre_C_CE)      -0.169    13.484    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cursor_row_base_reg[8]
+  -------------------------------------------------------------------
+                         required time                         13.484    
+                         arrival time                         -17.988    
+  -------------------------------------------------------------------
+                         slack                                 -4.504    
+
+Slack (VIOLATED) :        -4.476ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[8]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.387ns  (logic 6.977ns (48.494%)  route 7.410ns (51.506%))
+  Logic Levels:           13  (CARRY4=5 DSP48E1=1 LUT4=1 LUT6=6)
+  Clock Path Skew:        0.271ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.680ns = ( 13.680 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.570ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.146     1.687    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101     1.788 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          1.782     3.570    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_1_alias
+    SLICE_X95Y90         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y90         FDRE (Prop_fdre_C_Q)         0.456     4.026 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/Q
+                         net (fo=26, routed)          0.901     4.927    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg_n_0_[1]
+    SLICE_X97Y89         LUT6 (Prop_lut6_I1_O)        0.124     5.051 r  conv_accelerator_bd_i/int8_conv_0/state4_i_55/O
+                         net (fo=2, routed)           0.479     5.529    conv_accelerator_bd_i/int8_conv_0/state4_i_55_n_0
+    SLICE_X92Y89         LUT6 (Prop_lut6_I0_O)        0.124     5.653 r  conv_accelerator_bd_i/int8_conv_0/state4_i_59/O
+                         net (fo=1, routed)           0.000     5.653    conv_accelerator_bd_i/int8_conv_0/state4_i_59_n_0
+    SLICE_X92Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.166 r  conv_accelerator_bd_i/int8_conv_0/state4_i_25/CO[3]
+                         net (fo=1, routed)           0.000     6.166    conv_accelerator_bd_i/int8_conv_0/state4_i_25_n_0
+    SLICE_X92Y90         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.385 r  conv_accelerator_bd_i/int8_conv_0/state4_i_72/O[0]
+                         net (fo=2, routed)           0.590     6.976    conv_accelerator_bd_i/int8_conv_0/state4_i_72_n_7
+    SLICE_X91Y92         LUT4 (Prop_lut4_I2_O)        0.295     7.271 r  conv_accelerator_bd_i/int8_conv_0/state4_i_50/O
+                         net (fo=3, routed)           0.456     7.727    conv_accelerator_bd_i/int8_conv_0/state4_i_50_n_0
+    SLICE_X92Y92         LUT6 (Prop_lut6_I2_O)        0.124     7.851 r  conv_accelerator_bd_i/int8_conv_0/state4_i_17/O
+                         net (fo=2, routed)           0.493     8.343    conv_accelerator_bd_i/int8_conv_0/state4_i_17_n_0
+    SLICE_X93Y90         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     8.741 r  conv_accelerator_bd_i/int8_conv_0/state4_i_3/CO[3]
+                         net (fo=1, routed)           0.000     8.741    conv_accelerator_bd_i/int8_conv_0/state4_i_3_n_0
+    SLICE_X93Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.855 r  conv_accelerator_bd_i/int8_conv_0/state4_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.855    conv_accelerator_bd_i/int8_conv_0/state4_i_2_n_0
+    SLICE_X93Y92         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.077 r  conv_accelerator_bd_i/int8_conv_0/state4_i_1/O[0]
+                         net (fo=1, routed)           0.720     9.797    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state5__0[15]
+    DSP48_X3Y34          DSP48E1 (Prop_dsp48e1_A[15]_P[21])
+                                                      4.016    13.813 f  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4/P[21]
+                         net (fo=2, routed)           1.392    15.205    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4_n_84
+    SLICE_X93Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.329 r  conv_accelerator_bd_i/int8_conv_0/error_i_7_comp/O
+                         net (fo=1, routed)           0.858    16.188    conv_accelerator_bd_i/int8_conv_0/error_i_7_n_0_repN
+    SLICE_X92Y82         LUT6 (Prop_lut6_I5_O)        0.124    16.312 r  conv_accelerator_bd_i/int8_conv_0/i_6_LOPT_REMAP_2_comp/O
+                         net (fo=5, routed)           0.758    17.069    conv_accelerator_bd_i/int8_conv_0/i_6/O_n_2
+    SLICE_X103Y87        LUT6 (Prop_lut6_I5_O)        0.124    17.193 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_6_comp/O
+                         net (fo=68, routed)          0.764    17.957    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_1_n_0
+    SLICE_X97Y88         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[8]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.605    13.680    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X97Y88         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[8]/C
+                         clock pessimism              0.161    13.841    
+                         clock uncertainty           -0.154    13.687    
+    SLICE_X97Y88         FDRE (Setup_fdre_C_CE)      -0.205    13.482    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[8]
+  -------------------------------------------------------------------
+                         required time                         13.482    
+                         arrival time                         -17.957    
+  -------------------------------------------------------------------
+                         slack                                 -4.476    
+
+Slack (VIOLATED) :        -4.476ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[9]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.387ns  (logic 6.977ns (48.494%)  route 7.410ns (51.506%))
+  Logic Levels:           13  (CARRY4=5 DSP48E1=1 LUT4=1 LUT6=6)
+  Clock Path Skew:        0.271ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.680ns = ( 13.680 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.570ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.146     1.687    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101     1.788 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          1.782     3.570    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_1_alias
+    SLICE_X95Y90         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y90         FDRE (Prop_fdre_C_Q)         0.456     4.026 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/Q
+                         net (fo=26, routed)          0.901     4.927    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg_n_0_[1]
+    SLICE_X97Y89         LUT6 (Prop_lut6_I1_O)        0.124     5.051 r  conv_accelerator_bd_i/int8_conv_0/state4_i_55/O
+                         net (fo=2, routed)           0.479     5.529    conv_accelerator_bd_i/int8_conv_0/state4_i_55_n_0
+    SLICE_X92Y89         LUT6 (Prop_lut6_I0_O)        0.124     5.653 r  conv_accelerator_bd_i/int8_conv_0/state4_i_59/O
+                         net (fo=1, routed)           0.000     5.653    conv_accelerator_bd_i/int8_conv_0/state4_i_59_n_0
+    SLICE_X92Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.166 r  conv_accelerator_bd_i/int8_conv_0/state4_i_25/CO[3]
+                         net (fo=1, routed)           0.000     6.166    conv_accelerator_bd_i/int8_conv_0/state4_i_25_n_0
+    SLICE_X92Y90         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.385 r  conv_accelerator_bd_i/int8_conv_0/state4_i_72/O[0]
+                         net (fo=2, routed)           0.590     6.976    conv_accelerator_bd_i/int8_conv_0/state4_i_72_n_7
+    SLICE_X91Y92         LUT4 (Prop_lut4_I2_O)        0.295     7.271 r  conv_accelerator_bd_i/int8_conv_0/state4_i_50/O
+                         net (fo=3, routed)           0.456     7.727    conv_accelerator_bd_i/int8_conv_0/state4_i_50_n_0
+    SLICE_X92Y92         LUT6 (Prop_lut6_I2_O)        0.124     7.851 r  conv_accelerator_bd_i/int8_conv_0/state4_i_17/O
+                         net (fo=2, routed)           0.493     8.343    conv_accelerator_bd_i/int8_conv_0/state4_i_17_n_0
+    SLICE_X93Y90         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     8.741 r  conv_accelerator_bd_i/int8_conv_0/state4_i_3/CO[3]
+                         net (fo=1, routed)           0.000     8.741    conv_accelerator_bd_i/int8_conv_0/state4_i_3_n_0
+    SLICE_X93Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.855 r  conv_accelerator_bd_i/int8_conv_0/state4_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.855    conv_accelerator_bd_i/int8_conv_0/state4_i_2_n_0
+    SLICE_X93Y92         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.077 r  conv_accelerator_bd_i/int8_conv_0/state4_i_1/O[0]
+                         net (fo=1, routed)           0.720     9.797    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state5__0[15]
+    DSP48_X3Y34          DSP48E1 (Prop_dsp48e1_A[15]_P[21])
+                                                      4.016    13.813 f  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4/P[21]
+                         net (fo=2, routed)           1.392    15.205    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4_n_84
+    SLICE_X93Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.329 r  conv_accelerator_bd_i/int8_conv_0/error_i_7_comp/O
+                         net (fo=1, routed)           0.858    16.188    conv_accelerator_bd_i/int8_conv_0/error_i_7_n_0_repN
+    SLICE_X92Y82         LUT6 (Prop_lut6_I5_O)        0.124    16.312 r  conv_accelerator_bd_i/int8_conv_0/i_6_LOPT_REMAP_2_comp/O
+                         net (fo=5, routed)           0.758    17.069    conv_accelerator_bd_i/int8_conv_0/i_6/O_n_2
+    SLICE_X103Y87        LUT6 (Prop_lut6_I5_O)        0.124    17.193 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_6_comp/O
+                         net (fo=68, routed)          0.764    17.957    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_1_n_0
+    SLICE_X97Y88         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[9]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.605    13.680    conv_accelerator_bd_i/int8_conv_0/aclk
+    SLICE_X97Y88         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[9]/C
+                         clock pessimism              0.161    13.841    
+                         clock uncertainty           -0.154    13.687    
+    SLICE_X97Y88         FDRE (Setup_fdre_C_CE)      -0.205    13.482    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/out_w_reg[9]
+  -------------------------------------------------------------------
+                         required time                         13.482    
+                         arrival time                         -17.957    
+  -------------------------------------------------------------------
+                         slack                                 -4.476    
+
+Slack (VIOLATED) :        -4.458ns  (required time - arrival time)
+  Source:                 conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/num_pixels_reg/CEP
+                            (rising edge-triggered cell DSP48E1 clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.141ns  (logic 6.977ns (49.339%)  route 7.164ns (50.661%))
+  Logic Levels:           13  (CARRY4=5 DSP48E1=1 LUT4=1 LUT6=6)
+  Clock Path Skew:        0.361ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.770ns = ( 13.770 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.570ns
+    Clock Pessimism Removal (CPR):    0.161ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.101     1.294 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.146     1.440    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.101     1.541 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.146     1.687    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.101     1.788 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          1.782     3.570    conv_accelerator_bd_i/int8_conv_0/FCLK_CLK0_repN_1_alias
+    SLICE_X95Y90         FDRE                                         r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X95Y90         FDRE (Prop_fdre_C_Q)         0.456     4.026 r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg[1]/Q
+                         net (fo=26, routed)          0.901     4.927    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/cfg_kh_reg_n_0_[1]
+    SLICE_X97Y89         LUT6 (Prop_lut6_I1_O)        0.124     5.051 r  conv_accelerator_bd_i/int8_conv_0/state4_i_55/O
+                         net (fo=2, routed)           0.479     5.529    conv_accelerator_bd_i/int8_conv_0/state4_i_55_n_0
+    SLICE_X92Y89         LUT6 (Prop_lut6_I0_O)        0.124     5.653 r  conv_accelerator_bd_i/int8_conv_0/state4_i_59/O
+                         net (fo=1, routed)           0.000     5.653    conv_accelerator_bd_i/int8_conv_0/state4_i_59_n_0
+    SLICE_X92Y89         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513     6.166 r  conv_accelerator_bd_i/int8_conv_0/state4_i_25/CO[3]
+                         net (fo=1, routed)           0.000     6.166    conv_accelerator_bd_i/int8_conv_0/state4_i_25_n_0
+    SLICE_X92Y90         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     6.385 r  conv_accelerator_bd_i/int8_conv_0/state4_i_72/O[0]
+                         net (fo=2, routed)           0.590     6.976    conv_accelerator_bd_i/int8_conv_0/state4_i_72_n_7
+    SLICE_X91Y92         LUT4 (Prop_lut4_I2_O)        0.295     7.271 r  conv_accelerator_bd_i/int8_conv_0/state4_i_50/O
+                         net (fo=3, routed)           0.456     7.727    conv_accelerator_bd_i/int8_conv_0/state4_i_50_n_0
+    SLICE_X92Y92         LUT6 (Prop_lut6_I2_O)        0.124     7.851 r  conv_accelerator_bd_i/int8_conv_0/state4_i_17/O
+                         net (fo=2, routed)           0.493     8.343    conv_accelerator_bd_i/int8_conv_0/state4_i_17_n_0
+    SLICE_X93Y90         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     8.741 r  conv_accelerator_bd_i/int8_conv_0/state4_i_3/CO[3]
+                         net (fo=1, routed)           0.000     8.741    conv_accelerator_bd_i/int8_conv_0/state4_i_3_n_0
+    SLICE_X93Y91         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.855 r  conv_accelerator_bd_i/int8_conv_0/state4_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.855    conv_accelerator_bd_i/int8_conv_0/state4_i_2_n_0
+    SLICE_X93Y92         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.077 r  conv_accelerator_bd_i/int8_conv_0/state4_i_1/O[0]
+                         net (fo=1, routed)           0.720     9.797    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state5__0[15]
+    DSP48_X3Y34          DSP48E1 (Prop_dsp48e1_A[15]_P[21])
+                                                      4.016    13.813 f  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4/P[21]
+                         net (fo=2, routed)           1.392    15.205    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/state4_n_84
+    SLICE_X93Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.329 r  conv_accelerator_bd_i/int8_conv_0/error_i_7_comp/O
+                         net (fo=1, routed)           0.858    16.188    conv_accelerator_bd_i/int8_conv_0/error_i_7_n_0_repN
+    SLICE_X92Y82         LUT6 (Prop_lut6_I5_O)        0.124    16.312 r  conv_accelerator_bd_i/int8_conv_0/i_6_LOPT_REMAP_2_comp/O
+                         net (fo=5, routed)           0.758    17.069    conv_accelerator_bd_i/int8_conv_0/i_6/O_n_2
+    SLICE_X103Y87        LUT6 (Prop_lut6_I5_O)        0.124    17.193 r  conv_accelerator_bd_i/int8_conv_0/i_0_LOPT_REMAP_6_comp/O
+                         net (fo=68, routed)          0.518    17.711    conv_accelerator_bd_i/int8_conv_0/num_pixels_reg_i_1_n_0
+    DSP48_X4Y35          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/num_pixels_reg/CEP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  conv_accelerator_bd_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y20       BUFG (Prop_bufg_I_O)         0.091    11.179 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_3/O
+                         net (fo=9, routed)           0.133    11.312    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_3
+    BUFGCTRL_X0Y19       BUFG (Prop_bufg_I_O)         0.091    11.403 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_2/O
+                         net (fo=9, routed)           0.133    11.536    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_2
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091    11.627 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica_1/O
+                         net (fo=14, routed)          0.133    11.760    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN_1
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.091    11.851 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG_replica/O
+                         net (fo=3, routed)           0.133    11.984    conv_accelerator_bd_i/processing_system7_0/inst/FCLK_CLK0_repN
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    12.075 r  conv_accelerator_bd_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=10125, routed)       1.695    13.770    conv_accelerator_bd_i/int8_conv_0/aclk
+    DSP48_X4Y35          DSP48E1                                      r  conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/num_pixels_reg/CLK
+                         clock pessimism              0.161    13.931    
+                         clock uncertainty           -0.154    13.777    
+    DSP48_X4Y35          DSP48E1 (Setup_dsp48e1_CLK_CEP)
+                                                     -0.524    13.253    conv_accelerator_bd_i/int8_conv_0/U0/u_axi/core/num_pixels_reg
+  -------------------------------------------------------------------
+                         required time                         13.253    
+                         arrival time                         -17.711    
+  -------------------------------------------------------------------
+                         slack                                 -4.458    
+
+
+
+

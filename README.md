@@ -1,16 +1,15 @@
-# CPRE 4870 coursework
+# CPRE 4870 | Neural-network inference and FPGA acceleration
 
-Iowa State University team coursework on neural-network inference and hardware acceleration. The labs progress from model training and fixed-point inference through RTL verification, platform benchmarking, and FPGA accelerator bring-up.
+Iowa State University Team 3 coursework. The projects follow a CNN from training and fixed-point software inference to CPU optimization, RTL verification, and physical ZedBoard measurements.
 
-| Lab | What to look at |
+| Work | What to look at |
 | --- | --- |
-| [Lab 1](lab1/) | Tiny ImageNet CNN notebook. Start with the notebook to see the model and training workflow. |
-| [Lab 2](lab2/) | C++ inference framework, fixed-point arithmetic, and model layers. |
-| [Lab 3](lab3/) | Staged and pipelined multiply-accumulate RTL, testbenches, and a software test harness. |
-| [Lab 5](lab5/) | Team DNN framework, accelerator interface, and ZedBoard support code. |
-| [Lab 6](lab6/) | Benchmark and tiling work with Windows and ARM build inputs and platform comparison scripts. |
-| [Lab 7](lab7/) | INT8 convolution accelerator, DMA and RTL tests, architecture diagrams, model export, and host bring-up. |
+| [Lab 1](lab1/) | Tiny ImageNet training notebook and CNN design |
+| [Lab 2](lab2/) | C++ inference framework and fixed-point arithmetic |
+| [Lab 3](lab3/) | Staged and pipelined MAC RTL, testbenches, and software harness |
+| [Lab 5](lab5/) | DNN framework, accelerator interface, and ZedBoard support |
+| [Lab 6](lab6/) | Tiling, threading, AVX-VNNI, ARM NEON, and a signed INT8 Tensor G1 TPU benchmark. See the [team report](lab6/report/lab6_report_team03.pdf) and [measurement tables](lab6/results/). |
+| [Lab 7](lab7/) | Board-tested 50 MHz INT8 convolution and dense-layer accelerator with AXI CDMA, BRAM buffering, and RTL tests |
+| [Final project](final-project/) | Configurable four-lane INT8 accelerator and a separate 12×12 systolic array, with measured timing and correctness on a physical ZedBoard |
 
-For a hardware walkthrough, start with the [Lab 7 architecture](lab7/design/) and then look at the [RTL and tests](lab7/hardware/) and [host software](lab7/software/). For build targets and tooling, see each lab’s included Makefile, scripts, or notebook.
-
-This portfolio contains source from the fall team checkout and the course workspace. The projects rely on their original lab environment, including course data and, for hardware labs, the appropriate simulator or Vivado and ZedBoard setup. The portfolio snapshot has not been rebuilt end to end.
+Start with the [Lab 7 architecture](lab7/README.md#architecture) for the baseline design and the [final project comparison](final-project/README.md) for the performance trade-offs. The lab READMEs document toolchains and reproducible build steps. Physical results come from the recorded rack runs. Host and RTL tests cover separate parts of the design.

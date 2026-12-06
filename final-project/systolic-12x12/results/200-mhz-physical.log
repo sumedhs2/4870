@@ -1,0 +1,21 @@
+Display is :155
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+BOARD_PROGRESS 2 0 0 12
+BOARD_REPORT 0xe0 0 0 12
+BOARD_IMAGE 1 0 0 0 0 0 0 0 0
+BOARD_IMAGE 2 0 0 0 0 0 0 0 0
+BOARD_IMAGE 3 0 0 0 0 0 0 0 0
+BOARD_BOTTLENECK 0 0 0 0
+On-board validation failed
+    while executing
+"error "On-board validation failed""
+    ("for" body line 17)
+    invoked from within
+"for {set i 0} {$i < 76} {incr i} {
+    after 1000
+    if {[catch {mrd -value $report_addr 33} words]} {
+        if {$i == 0} {puts "Read status failed..."
+    (file "/home/sumedhs/Downloads/lab7_hw_sw_group3_set/team3_systolic_12x12/tools/run_board.tcl" line 18)

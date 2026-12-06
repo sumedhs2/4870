@@ -1,0 +1,71 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/axis_utils.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'axis_register_slice'
+INFO: [VRFC 10-3107] analyzing entity 'axis_4_to_1_round_robin_combiner'
+INFO: [VRFC 10-3107] analyzing entity 'axis_buffered_4_to_1_round_robin_combiner'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/bram_slice_fetcher.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'bram_slice_fetcher'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/index_gen.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'index_gen'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/mac_stream_provider.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mac_stream_provider'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/conv_mac.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'conv_mac'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/dequantization.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'dequantization'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/output_storage.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'output_storage'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/hdl/conv_accelerator.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'conv_accelerator'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/sumedhs/lab7-rack.8rxibh/tb/conv_accelerator_tb.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'conv_accelerator_tb'
+Vivado Simulator 2020.1
+Copyright 1986-1999, 2001-2020 Xilinx, Inc. All Rights Reserved.
+Running: /remote/Xilinx/2020.1/Vivado/2020.1/bin/unwrapped/lnx64.o/xelab conv_accelerator_tb -s lab7_sim 
+Multi-threading is on. Using 18 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling package ieee.math_real
+Compiling architecture behavioral of entity work.index_gen [\index_gen(dim_width=12,input_ad...]
+Compiling architecture behavioral of entity work.axis_register_slice [\axis_register_slice(c_data_widt...]
+Compiling architecture behavioral of entity work.bram_slice_fetcher [\bram_slice_fetcher(addr_width=7...]
+Compiling architecture behavioral of entity work.axis_register_slice [\axis_register_slice(c_data_widt...]
+Compiling architecture behavioral of entity work.mac_stream_provider [\mac_stream_provider(input_addr_...]
+Compiling architecture behavioral of entity work.conv_mac [\conv_mac(c_data_width=8)\]
+Compiling architecture behavioral of entity work.axis_register_slice [axis_register_slice_default]
+Compiling architecture behavioral of entity work.axis_4_to_1_round_robin_combiner [axis_4_to_1_round_robin_combiner...]
+Compiling architecture behavioral of entity work.axis_buffered_4_to_1_round_robin_combiner [axis_buffered_4_to_1_round_robin...]
+Compiling architecture behavioral of entity work.dequantization [\dequantization(c_tid_width=2)\]
+Compiling architecture behavioral of entity work.output_storage [\output_storage(data_width=8,add...]
+Compiling architecture behavioral of entity work.conv_accelerator [\conv_accelerator(input_addr_wid...]
+Compiling architecture behavioral of entity work.conv_accelerator_tb
+Built simulation snapshot lab7_sim
+
+****** Webtalk v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source /home/sumedhs/lab7-rack.8rxibh/xsim/xsim.dir/lab7_sim/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Fri Dec  4 19:44:47 2026...
+
+****** xsim v2020.1 (64-bit)
+  **** SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+  **** IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+    ** Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/lab7_sim/xsim_script.tcl
+# xsim {lab7_sim} -autoloadwcfg -runall
+Vivado Simulator 2020.1
+Time resolution is 1 ps
+run -all
+$finish called at time : 1371 ps
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 19:44:52 2026...
