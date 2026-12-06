@@ -1,8 +1,9 @@
 # Team 3 12×12 systolic INT8 accelerator
 
-This is a separate ZedBoard project. The existing configurable four-lane
-Team 3 build remains available. This copy uses the earlier AXI DMA and
-AXI-Lite convolution controller, with a new pipelined VHDL mesh.
+We built a 12×12 INT8 mesh to process multiple spatial positions and
+output channels together. It reuses the AXI DMA and AXI-Lite
+convolution controller. The [four-lane design](../four-lane/) provides
+the comparison point for the same two workloads.
 
 ## Data flow
 

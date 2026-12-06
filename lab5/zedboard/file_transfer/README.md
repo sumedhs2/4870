@@ -1,27 +1,12 @@
-# File Transfer Server
+# ZedBoard file-transfer server
 
-## Starting
-Start the file server with `run
+The course file-transfer application exposes the SD card over HTTP on the lab network. Start the application on the ZedBoard before sending requests. Use the IP address assigned to your board in place of `BOARD_IP`.
 
-## List Files
-Make a GET request to the folder path:
-curl 192.168.1.2
+```sh
+curl http://BOARD_IP/
+curl http://BOARD_IP/data/image_0.bin --output image_0.bin
+curl -X POST http://BOARD_IP/data/
+curl -X POST --data-binary @image_0.bin http://BOARD_IP/data/image_0.bin
+```
 
-## Read File
-Make a GET request to the file path:
-curl 192.168.1.2/README.md
-
-## Write File
-Make a POST request to the file path:
-// From file
-curl 192.168.1.2/README.md -X POST --data-binary "@README.md"
-// From string
-curl 192.168.1.2/Hello -X POST --data-binary "Hello World"
-
-## Make directory
-Make a POST request to the directory ending with `/`
-curl 192.168.1.2/dir/ -X POST
-
-## Reformat SD card
-Make a REFORMAT request to any path
-curl 192.168.1.2 -X REFORMAT
+A GET on a directory lists its contents. POST to a path ending in `/` creates a directory. POST to a file stores the request body at that path. The server also implements a storage reformat command, which erases the card.

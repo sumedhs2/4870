@@ -1,11 +1,10 @@
 # Team 3 INT8 accelerator for the ZedBoard
 
-This standalone copy starts from the 200 MHz Lab 7 experiment. It uses
-the ZedBoard's four-bank VHDL MAC array, with one, two, three or four
-lanes enabled at run time. Each enabled lane computes a different output
-channel and retains its signed 32-bit partial sum until the final tap.
-The input byte is shared across the lanes; weights arrive from separate
-banks. This maps directly to the starter's existing memory bandwidth.
+We extended the Lab 7 datapath with a lane count the ARM can change
+between output-channel groups. Each active MAC consumes the same input
+byte and a weight from its own BRAM bank. It keeps a signed 32-bit
+partial sum until the final tap. The design uses the four weight banks
+already available in the course hardware.
 
 ## Hardware and software interface
 

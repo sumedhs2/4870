@@ -1,15 +1,22 @@
-# CPRE 4870 | Neural-network inference and FPGA acceleration
+# CPRE 4870: From CNN inference to FPGA acceleration
 
-Iowa State University Team 3 coursework. The projects follow a CNN from training and fixed-point software inference to CPU optimization, RTL verification, and physical ZedBoard measurements.
+Iowa State University, Team 3. I started with a small image classifier and worked through how much of its inference time came from arithmetic, memory access, and moving data to an accelerator. The course work moves from a C++ implementation to INT8 hardware on a ZedBoard.
 
-| Work | What to look at |
+## Hardware results
+
+The [Lab 7 baseline](lab7/) ran the course CNN in **687.680 ms per image** at 50 MHz. The [final project's 12×12 systolic array](final-project/systolic-12x12/) cut that to **167.726 ms** at the same clock and met post-route timing. Both results come from physical board runs on the three embedded inputs. The systolic build matched all 600 logits against its fixed-point reference.
+
+The [final project comparison](final-project/) also covers the four-lane design and the experimental 100 and 200 MHz runs. The trade-off was workload size. The mesh did better on the full course CNN, while the four-lane design needed fewer transfers for the smaller synthetic bottleneck.
+
+## Labs
+
+| Lab | Implementation |
 | --- | --- |
-| [Lab 1](lab1/) | Tiny ImageNet training notebook and CNN design |
-| [Lab 2](lab2/) | C++ inference framework and fixed-point arithmetic |
-| [Lab 3](lab3/) | Staged and pipelined MAC RTL, testbenches, and software harness |
-| [Lab 5](lab5/) | DNN framework, accelerator interface, and ZedBoard support |
-| [Lab 6](lab6/) | Tiling, threading, AVX-VNNI, ARM NEON, and a signed INT8 Tensor G1 TPU benchmark. See the [team report](lab6/report/lab6_report_team03.pdf) and [measurement tables](lab6/results/). |
-| [Lab 7](lab7/) | Board-tested 50 MHz INT8 convolution and dense-layer accelerator with AXI CDMA, BRAM buffering, and RTL tests |
-| [Final project](final-project/) | Configurable four-lane INT8 accelerator and a separate 12×12 systolic array, with measured timing and correctness on a physical ZedBoard |
+| [1. Model training](lab1/) | Tiny ImageNet CNN notebook |
+| [2. Inference framework](lab2/) | C++ layers and fixed-point arithmetic |
+| [3. MAC datapaths](lab3/) | Staged and pipelined VHDL MACs, testbenches, and a C++ harness |
+| [5. Hardware integration](lab5/) | C++ inference framework and ZedBoard acceleration path |
+| [6. Inference profiling](lab6/) | Tiling, threading, AVX-VNNI, ARM NEON, and the Tensor G1 TPU |
+| [7. INT8 accelerator](lab7/) | AXI CDMA, BRAM buffering, and an end-to-end ZedBoard benchmark |
 
-Start with the [Lab 7 architecture](lab7/README.md#architecture) for the baseline design and the [final project comparison](final-project/README.md) for the performance trade-offs. The lab READMEs document toolchains and reproducible build steps. Physical results come from the recorded rack runs. Host and RTL tests cover separate parts of the design.
+Start with the [Lab 7 architecture diagrams](lab7/README.md#architecture) to follow a layer from the ARM scheduler through BRAM and the MACs.

@@ -1,20 +1,17 @@
-# Final Project | INT8 acceleration on Zynq-7020
+# Final project: Two INT8 accelerators on Zynq-7020
 
-Team 3 developed two ZedBoard accelerators to compare the effects of data reuse, parallel MAC throughput, and host-to-FPGA transfers.
+We built two versions of the accelerator to see where more MACs helped and where memory traffic set the limit. Both ran on the ZedBoard and were checked against a fixed-point ARM reference.
 
-- [Configurable four-lane accelerator](four-lane/) shares a single activation across up to four output channels, double-buffers weights, and requantizes output on the FPGA.
-- [12×12 systolic array](systolic-12x12/) maps 12 spatial positions and 12 output channels to a pipelined VHDL mesh. The ARM software packs tiles and requantizes results.
-
-## Physical ZedBoard results
-
-| Design | Clock | Worst setup slack | Course CNN mean | Synthetic MobileNetV2-shaped block |
+| Design | Clock | Post-route setup slack | Course CNN | Synthetic bottleneck |
 | --- | ---: | ---: | ---: | ---: |
 | [Lab 7 baseline](../lab7/) | 50 MHz | +3.995 ns | 687.680 ms | |
-| Configurable four-lane | 200 MHz | −5.424 ns | 199.763 ms | 5.051 ms |
-| 12×12 systolic | 50 MHz | +0.887 ns | 167.726 ms | 19.596 ms |
-| 12×12 systolic | 100 MHz | −4.541 ns | 114.911 ms | 14.313 ms |
-| 12×12 systolic | 200 MHz | −9.154 ns | Failed before first image completed | |
+| [Four-lane accelerator](four-lane/) | 200 MHz | −5.424 ns | 199.763 ms | 5.051 ms |
+| [12×12 systolic array](systolic-12x12/) | 50 MHz | +0.887 ns | 167.726 ms | 19.596 ms |
+| 12×12 systolic array | 100 MHz | −4.541 ns | 114.911 ms | 14.313 ms |
+| 12×12 systolic array | 200 MHz | −9.154 ns | Failed on image 1 | |
 
-The timed 50 MHz systolic build matched all 600 course-model logits and all 4,704 synthetic block output bytes. The faster 100 MHz measurement is an experimental board result with negative setup slack. The four-lane design ran the smaller block faster because it used fewer transfers and requantized on the FPGA. Each comparison includes the CPU and data transfers required by that design.
+The four-lane design shares an activation across output channels and requantizes in hardware. It was faster on the small MobileNetV2-shaped block. The mesh computes multiple spatial positions and channels together, which paid off on the full CNN even with ARM-side tile packing and requantization.
 
-The block benchmark uses deterministic input and weights. The course CNN runs three embedded images. The corresponding READMEs link each workload to the board logs and Vivado reports.
+The 50 MHz mesh met timing and matched **600/600 course-model logits** and **4,704/4,704 block output bytes**. Builds with negative slack are experimental. The CNN figures average three embedded images, and the bottleneck uses synthetic inputs and weights. Both figures include the host work and transfers required by the design.
+
+The two implementation guides include the build commands, board logs, and post-route reports.
